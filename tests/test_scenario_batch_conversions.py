@@ -1,6 +1,7 @@
 import unittest
 
 from proteus import Model
+from trytond.model.modelstorage import DomainValidationError
 from trytond.modules.company.tests.tools import create_company
 from trytond.tests.test_tryton import drop_db
 from trytond.tests.tools import activate_modules
@@ -91,3 +92,20 @@ class TestBatchConversions(unittest.TestCase):
         self.assertEqual(link.batch_quantity, 32)
         self.assertEqual(link.batch_pallets, 1.5)
         self.assertEqual(link.batch_masses, 3)
+
+        with self.subTest(scenario='optional_batch_values'):
+            link.batch_quantity = None
+            optional_fields = ('units_per_pallet', 'units_per_mass',
+                'masses_per_hour', 'units_per_hour', 'pallets_per_hour')
+            for name in optional_fields:
+                setattr(link, name, None)
+            link.save()
+            link.reload()
+            for name in optional_fields + ('batch_pallets', 'batch_masses'):
+                self.assertIsNone(getattr(link, name))
+            for name in optional_fields:
+                with self.subTest(field=name):
+                    setattr(link, name, -1)
+                    with self.assertRaises(DomainValidationError):
+                        link.save()
+                    link.reload()

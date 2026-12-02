@@ -50,33 +50,40 @@ class ProductBom(BatchMixin, metaclass=PoolMeta):
 
     units_per_pallet = fields.Float(
         'Units per Pallet', digits=(16, 6),
-        domain=[('units_per_pallet', '>=', 0)],
+        domain=['OR', ('units_per_pallet', '=', None),
+            ('units_per_pallet', '>=', 0)],
         help='Quantity per pallet in the default unit of the product.')
     units_per_mass = fields.Float(
         'Units per Dough Batch', digits=(16, 6),
-        domain=[('units_per_mass', '>=', 0)],
+        domain=['OR', ('units_per_mass', '=', None),
+            ('units_per_mass', '>=', 0)],
         help='Quantity per dough batch in the default unit of the product.')
     batch_pallets = fields.Function(fields.Float(
         'Batch (Pallets)', digits=(16, 6),
-        domain=[('batch_pallets', '>=', 0)],
+        domain=['OR', ('batch_pallets', '=', None),
+            ('batch_pallets', '>=', 0)],
         states={'readonly': ~Bool(Eval('units_per_pallet'))},
         depends=['units_per_pallet']),
         'on_change_with_batch_pallets', setter='set_batch_equivalent')
     batch_masses = fields.Function(fields.Float(
         'Batch (Dough Batches)', digits=(16, 6),
-        domain=[('batch_masses', '>=', 0)],
+        domain=['OR', ('batch_masses', '=', None),
+            ('batch_masses', '>=', 0)],
         states={'readonly': ~Bool(Eval('units_per_mass'))},
         depends=['units_per_mass']),
         'on_change_with_batch_masses', setter='set_batch_equivalent')
     masses_per_hour = fields.Float(
         'Dough Batches per Hour', digits=(16, 6),
-        domain=[('masses_per_hour', '>=', 0)])
+        domain=['OR', ('masses_per_hour', '=', None),
+            ('masses_per_hour', '>=', 0)])
     units_per_hour = fields.Float(
         'Units per Hour', digits=(16, 6),
-        domain=[('units_per_hour', '>=', 0)])
+        domain=['OR', ('units_per_hour', '=', None),
+            ('units_per_hour', '>=', 0)])
     pallets_per_hour = fields.Float(
         'Pallets per Hour', digits=(16, 6),
-        domain=[('pallets_per_hour', '>=', 0)])
+        domain=['OR', ('pallets_per_hour', '=', None),
+            ('pallets_per_hour', '>=', 0)])
 
     @fields.depends('batch_quantity', 'batch_uom', 'units_per_pallet',
         'product', '_parent_product.default_uom')

@@ -90,3 +90,11 @@ msgstr "Palets per hora"
 msgctxt "model:ir.message,text:msg_missing_batch_conversion"
 msgid "Set the product, batch unit and conversion factor before entering a batch in pallets or dough batches."
 msgstr "Indiqueu el producte, la unitat del lot i el factor de conversió abans d’introduir un batch en palets o masses."
+
+msgctxt "help:product.product-production.bom,units_per_mass:"
+msgid "Quantity per dough batch in the default unit of the product."
+msgstr "Quantitat per pastada en la unitat predeterminada del producte."
+
+msgctxt "help:product.product-production.bom,units_per_pallet:"
+msgid "Quantity per pallet in the default unit of the product."
+msgstr "Quantitat per palet en la unitat predeterminada del producte."
